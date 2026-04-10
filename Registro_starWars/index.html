@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Imperial</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function processarRegistro(event) {
+            event.preventDefault(); 
+
+            const afiliacao = document.getElementById('affiliation').value;
+            const nome = document.getElementById('name').value;
+            
+            let resultado;
+            let imagem;
+
+            if (afiliacao === 'jedi') {
+                resultado = `Você, ${nome}, Você, Eduardo, foi identificado como um Sith. Infelizmente, sua fuga foi breve, e seus esforços para escapar foram em vão. Quando você achou que poderia escapar, se deparou com ele: Darth Vader. Seu destino estava selado. Infelizmente, você não foi páreo para o poder do Lorde Sith, que, com um movimento de sua mão, acabou com sua resistência. O Império não perdoa traidores.`;
+                imagem = '<img src="img/darthvadermatandojedi.webp" alt="Darth Vader matando Jedi" width="300px">';
+            } else if (afiliacao === 'sith') {
+                resultado = `Você, ${nome}, é um Sith! Parabéns, você conquistou um grande poder nas fileiras do Império. Agora, você servirá ao Imperador Palpatine com lealdade inabalável.`;
+                imagem = '<img src="img/sithaprendiz.png" alt="Sith Aprendiz" width="300px">';
+            } else if (afiliacao === 'rebel') {
+                resultado = `Você, ${nome}, foi identificado como um membro da Aliança Rebelde. Infelizmente, você foi executado por tentar desafiar o Império Galáctico.`;
+                imagem = '<img src="img/estrela_da_morte.png" alt="Estrela da Morte" width="300px">';
+            } else if (afiliacao === 'empire') {
+                resultado = `Você, ${nome}, se alistou ao Império Galáctico. Sua lealdade será recompensada! Você agora é um comandante de alto escalão, pronto para levar a ordem em toda a galáxia.`;
+                imagem = '<img src="img/bandeiraimperio.png" alt="Bandeira do Império" width="300px">';
+            } else if (afiliacao === 'bounty_hunter') {
+                resultado = `Você, ${nome}, se tornou um Caçador de Recompensas. Seu destino é incerto, mas você tem a liberdade de caçar qualquer um pela galáxia, seguindo as ordens mais lucrativas.`;
+                imagem = ''; 
+            }
+
+            document.getElementById('registro').style.display = 'none'; 
+            document.getElementById('resultado').innerHTML = resultado + imagem;
+            document.getElementById('resultado').style.display = 'block'; 
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <h1>Registre sua Identidade Imperial</h1>
+        <img src="img/Logo-imperio-galáctico.png" alt="Logo do Império" width="250px">
+    </header>
+    
+    <main>
+        <section class="registro" id="registro">
+            <form action="registro.php" method="post" class="registro-form" onsubmit="processarRegistro(event)">
+                <h2>Registro Imperial Galáctico</h2>
+                
+                <label for="name">Nome Completo:</label>
+                <input type="text" name="name" id="name" required placeholder="Digite seu nome completo">
+            
+                <label for="species">Espécie Galáctica:</label>
+                <input type="text" name="species" id="species" required placeholder="Sua espécie (ex: Humano, Twi'lek)">
+            
+                <label for="homeworld">Planeta Natal:</label>
+                <input type="text" name="homeworld" id="homeworld" required placeholder="Seu planeta natal (ex: Tatooine)">
+            
+                <label for="affiliation">Afiliado a:</label>
+                <select name="affiliation" id="affiliation" required>
+                    <option value="jedi">Ordem Jedi</option>
+                    <option value="sith">Império Sith</option>
+                    <option value="rebel">Aliança Rebelde</option>
+                    <option value="empire">Império Galáctico</option>
+                    <option value="bounty_hunter">Caçador de Recompensas</option>
+                </select>
+            
+                <button type="submit" class="submit-btn">Registrar-se na Força</button>
+            </form>
+            <section class="lista-traidores">
+                <h3>Traidores do Império:</h3>
+                <ul>
+                    <li><span>Han Solo</span>: Executado por trair o Império e fugir com a Millennium Falcon.</li>
+                    <li><span>Leia Organa</span>: Capturada e eliminada por sua aliança com os rebeldes.</li>
+                    <li><span>Grand Moff Tarkin</span>: Derrubado por Darth Vader após desafiar a autoridade do Império.</li>
+                    <li><span>Jedi Mestre Obi-Wan Kenobi</span>: Eliminado em combate direto com Darth Vader.</li>
+                </ul>
+            </section>
+            <section> <div class="caixa-de-texto">
+                <h3>Soldado Imperial:</h3>
+                <p>Comando Imperial em andamento... Prepare-se para realizar seu registro. Seu futuro depende das suas ações. Realize seu registro no Império ou enfrente as consequências. O Império não tem paciência para traidores!</p>
+            </div></section>
+        </section>
+
+        <section id="resultado" style="display:none;">
+            <h2>Destino de sua Jornada</h2>
+            <p id="resultadoTexto"></p>
+        </section>
+    </main>
+</body>
+</html>

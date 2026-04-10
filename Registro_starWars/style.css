@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #121212;
+    color: #fff;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #1d1d1d;
+    text-align: center;
+    padding: 20px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: #f5a623;
+    margin-bottom: 15px;
+}
+
+header img {
+    width: 250px;
+}
+
+.registro {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.registro-form {
+    background-color: #2c2f36;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 500px;
+}
+
+.registro h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2em;
+    color: #f5a623;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #444;
+    border-radius: 5px;
+    background-color: #3a3a3a;
+    color: #fff;
+    font-size: 1em;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #f5a623;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #f5a623;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.submit-btn:hover {
+    background-color: #d4881f;
+}
+
+#resultado {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    background-color: #2c2f36;
+    border-radius: 10px;
+    margin-top: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#resultado h2 {
+    color: #f5a623;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+#resultado img {
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    header img {
+        width: 200px;
+    }
+
+    .registro-form {
+        padding: 20px;
+        width: 90%;
+    }
+
+    .submit-btn {
+        font-size: 1em;
+        padding: 12px;
+    }
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    height: 70%;
+    margin-top: 20px;
+}
+
+.soldado-imperial {
+    width: 45%;
+    padding: 20px;
+    background-color: #333;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    animation: slideIn 1s ease-out forwards;
+}
+
+.soldado-imperial h3 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.soldado-imperial p {
+    font-size: 1.1em;
+    line-height: 1.5;
+}
+
+.lista-traidores {
+    width: 45%;
+    padding: 20px;
+    background-color: #333;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    overflow-y: auto;
+    animation: slideInRight 1s ease-out forwards;
+}
+
+.lista-traidores h3 {
+    margin: 0 0 10px;
+    font-size: 1.5em;
+}
+
+.lista-traidores ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.lista-traidores li {
+    margin: 15px 0;
+    font-size: 1.1em;
+    padding: 10px;
+    background-color: #444;
+    border-radius: 5px;
+}
+
+.lista-traidores li span {
+    font-weight: bold;
+}
+
+@keyframes slideIn {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInRight {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.caixa-de-texto {
+    margin-top: 20px;
+    background-color: #1e1e1e;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #f1f1f1;
+}
+
+.caixa-de-texto h3 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.caixa-de-texto p {
+    font-size: 1.1em;
+    line-height: 1.5;
+}
+
+.registro-form {
+    margin-top: 20px;
+}
+
+.registro-form input,
+.registro-form select,
+.registro-form button {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+    background-color: #444;
+    color: #fff;
+}
+
+.registro-form button {
+    cursor: pointer;
+    background-color: #1e1e1e;
+    font-size: 1.1em;
+}
+
+.registro-form button:hover {
+    background-color: #f1f1f1;
+    color: #212121;
+}
